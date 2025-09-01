@@ -1,7 +1,13 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { useRef, useState } from "react";
-import { Dimensions, FlatList, Text, TouchableOpacity, View } from "react-native";
+import {
+  Dimensions,
+  FlatList,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 const { width } = Dimensions.get("window");
 const ONBOARDING_KEY = "hasOnboarded";
@@ -27,7 +33,8 @@ const slides: Slide[] = [
   {
     key: "three",
     title: "You Ready?",
-    description: "Start trading with AI-powered insights and unlock smarter decisions.",
+    description:
+      "Start trading with AI-powered insights and unlock smarter decisions.",
   },
 ];
 
@@ -56,9 +63,14 @@ export default function Onboarding() {
   };
 
   const renderItem = ({ item }: { item: Slide }) => (
-    <View style={{ width }} className="items-center justify-center bg-white px-6">
+    <View
+      style={{ width }}
+      className="items-center justify-center bg-white px-6"
+    >
       <View className="w-full">
-        <Text className="text-2xl font-semibold text-black mb-2">{item.title}</Text>
+        <Text className="text-2xl font-semibold text-black mb-2">
+          {item.title}
+        </Text>
         <Text className="text-gray-600">{item.description}</Text>
       </View>
     </View>
@@ -67,7 +79,10 @@ export default function Onboarding() {
   return (
     <View className="flex-1 bg-white">
       <View className="pt-16 px-6">
-        <TouchableOpacity onPress={onSkip} className="self-end px-3 py-1 rounded-full bg-gray-100">
+        <TouchableOpacity
+          onPress={onSkip}
+          className="self-end px-3 py-1 rounded-full bg-gray-100"
+        >
           <Text className="text-gray-600">Skip</Text>
         </TouchableOpacity>
       </View>
@@ -95,12 +110,13 @@ export default function Onboarding() {
             />
           ))}
         </View>
-        <TouchableOpacity onPress={onNext} className="w-12 h-12 rounded-full bg-black items-center justify-center">
+        <TouchableOpacity
+          onPress={onNext}
+          className="w-12 h-12 rounded-full bg-black items-center justify-center"
+        >
           <Text className="text-white text-lg">›</Text>
         </TouchableOpacity>
       </View>
     </View>
   );
 }
-
-
